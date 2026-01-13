@@ -1,0 +1,74 @@
+POST http://localhost:3000/register HTTP/1.1
+content-type: application/json
+
+{
+    "email": "example@gmail.com",
+    "password": "Aa123456!",
+    "userType": "admin"
+}
+
+###
+
+POST http://localhost:3000/login HTTP/1.1
+content-type: application/json
+
+{
+    "email": "example@gmail.com",
+    "password": "Aa123456!"
+}
+
+###
+
+GET http://localhost:3000/protected HTTP/1.1
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSIsImtpZCI6Imluc18ybHNqY3BucXkzTTBYY200cExrR2xCekNNYXIiLCJ0eXAiOiJKV1QifQ.eyJleHAiOjE3MzExMDI4MzQsImlhdCI6MTczMTEwMjc3NCwiaXNzIjoiaHR0cHM6Ly93aWxsaW5nLXF1YWlsLTAuY2xlcmsuYWNjb3VudHMuZGV2IiwibmJmIjoxNzMxMTAyNzY0LCJzaWQiOiJzZXNzXzJvYUVSaWZmanlsemRoZVo1dGZ5dmc1MnBDNiIsInN1YiI6InVzZXJfMm1vSjc3TlJjcllsckNuYmJPdGtXZUxTd0Q4In0.m5TxFHsN7e3vj3kkMpNUCiDLDAsuvAQrhlaMx6tCYL7Nnun3qOgaS8pVlp6F7qgKAhO6GRORl2aqcPpWdJhfnQpvQNks8XvDEi_OAP83QTru6zmAbepgmLEvEWgDCN3Mnj1lQ_MJbi7331uQKGBENsPF6vraZ
+
+###
+POST http://localhost:3000/fetchVideo HTTP/1.1
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsImNhdCI6ImNsX0I3ZDRQRDExMUFBQSIsImtpZCI6Imluc18ybHNqY3BucXkzTTBYY200cExrR2xCekNNYXIiLCJ0eXAiOiJKV1QifQ.eyJleHAiOjE3MzEwOTk2MDksImlhdCI6MTczMTA5OTU0OSwiaXNzIjoiaHR0cHM6Ly93aWxsaW5nLXF1YWlsLTAuY2xlcmsuYWNjb3VudHMuZGV2IiwibmJmIjoxNzMxMDk5NTM5LCJzaWQiOiJzZXNzXzJvYUVSaWZmanlsemRoZVo1dGZ5dmc1MnBDNiIsInN1YiI6InVzZXJfMm1vSjc3TlJjcllsckNuYmJPdGtXZUxTd0Q4In0.hSvwEYeGkwBuBbBh-1TBF0kFUHd7XarIq1tw39h3ON3My__lbRJNn_pHGl5NNhfPRLygjA2HpChhkiDZBG6L6pjyTDpRUQ5mLptjEY1_E-tk-dbGu0fiS6YLWCZ_Bm3RtKSqgRSgJIQ2-02vJmSQiVlng
+content-type: application/json
+
+{
+    "userEmail": "example@gmail.com",
+    "youtubeUrl": "https://www.youtube.com/watch?v=XEFP3m",
+    "userID": "1"
+}
+
+###
+POST http://localhost:3000/processvideo HTTP/1.1
+content-type: application/json
+
+{
+    "question": "looks delicious?",
+    "videoUrl": "https://www.youtube.com/watch?v=XEFP3m",
+    "userID": "1",
+    "conversationId": "510c180d-1007-4f5b-94e2-a91d68c9aa3f"
+}
+
+###
+POST http://localhost:3000/processvideo HTTP/1.1
+content-type: application/json
+
+{
+    "question": "another question?",
+    "videoUrl": "https://www.youtube.com/watch?v=XEFP3m",
+    "userID": "user_2moJ77NRcrYlrCnb",
+    "thumbnailUrl": "https://i.ytimg.com/vi/XEFP3m/maxresdefault.jpg",
+    "title": "test title"
+}
+
+###
+POST http://localhost:3000/getConversationHistory HTTP/1.1
+content-type: application/json
+
+{
+  "userID": "user_2moJ77NRcrYlrCnb"
+}
+
+###
+POST http://localhost:3000/getOneConversation HTTP/1.1
+content-type: application/json
+
+{
+  "userID": "user_2moJ77NRcrYlr",
+  "conversationId": "ae20afe4-90b1-4a0d-"
+}
